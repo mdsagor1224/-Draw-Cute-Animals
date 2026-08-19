@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Draw Cute Animals – Fun Educational Drawing Game for Kids</title>
+<meta name="description" content="Draw, trace, color and learn about cute animals in this fun educational game for kids. Free HTML5 game for ages 3-8 with quizzes, animal sounds and rewards." />
+<meta name="keywords" content="kids drawing game, coloring game for kids, animal quiz for kids, educational game, trace and draw, learn animals, HTML5 game for children" />
+<meta name="author" content="Draw Cute Animals" />
+<meta name="theme-color" content="#FF6B6B" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Draw Cute Animals – Fun Educational Drawing Game for Kids" />
+<meta property="og:description" content="Draw, trace, color and learn about cute animals in this fun educational game for kids." />
+<meta property="og:site_name" content="Draw Cute Animals" />
+
+<!-- Schema.org structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Game",
+  "name": "Draw Cute Animals – Educational Game for Kids",
+  "description": "Draw, trace, color and learn about cute animals in this fun educational game for kids ages 3-8.",
+  "genre": "Educational",
+  "audience": {
+    "@type": "PeopleAudience",
+    "suggestedMinAge": 3,
+    "suggestedMaxAge": 8
+  },
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any (Web Browser)"
+}
+</script>
+
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- Live region for screen-reader announcements (achievements, feedback) -->
+<div id="sr-announcer" class="sr-only" aria-live="polite"></div>
+
+<!-- ======================= PRELOADER ======================= -->
+<section id="preloader" class="preloader" role="status" aria-label="Loading game">
+  <div class="preloader-inner">
+    <div class="paw-loader" aria-hidden="true">
+      <span class="paw">🐾</span>
+      <span class="paw">🐾</span>
+      <span class="paw">🐾</span>
+    </div>
+    <h1 class="preloader-title">Draw Cute Animals</h1>
+    <p class="preloader-text">Getting the animals ready… 🐾</p>
+  </div>
+  <div class="cloud cloud-a" aria-hidden="true">☁️</div>
+  <div class="cloud cloud-b" aria-hidden="true">☁️</div>
+</section>
+
+<!-- ======================= APP SHELL ======================= -->
+<div id="app" class="app hidden">
+
+  <!-- Top bar: stars + sound toggle, shown on every screen except preloader -->
+  <header class="topbar" role="banner">
+    <button id="btn-home-icon" class="icon-btn" aria-label="Go to home screen">🏠</button>
+    <div class="star-counter" aria-live="polite">
+      <span aria-hidden="true">⭐</span>
+      <span id="star-count">0</span>
+    </div>
+    <button id="btn-sound-toggle" class="icon-btn" aria-label="Toggle sound">🔊</button>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ======================= HOME SCREEN ======================= -->
+    <section id="screen-home" class="screen screen-home" aria-labelledby="home-title">
+      <div class="floaty floaty-1" aria-hidden="true">☁️</div>
+      <div class="floaty floaty-2" aria-hidden="true">☁️</div>
+      <div class="floaty floaty-3" aria-hidden="true">✨</div>
+      <div class="floaty floaty-4" aria-hidden="true">🫧</div>
+      <div class="floaty floaty-5" aria-hidden="true">🫧</div>
+
+      <div class="home-hero">
+        <h1 id="home-title" class="game-logo">Draw Cute Animals</h1>
+        <p class="game-subtitle">Learn • Draw • Color • Play</p>
+      </div>
+
+      <button id="btn-play-now" class="btn-play-now" aria-label="Play now">
+        <span class="play-icon" aria-hidden="true">▶️</span> PLAY NOW
+      </button>
+
+      <nav class="home-menu" aria-label="Game modes">
+        <button id="btn-go-animals" class="menu-card">
+          <span class="menu-card-icon" aria-hidden="true">🐾</span>
+          <span>Animals</span>
+        </button>
+        <button id="btn-go-color" class="menu-card">
+          <span class="menu-card-icon" aria-hidden="true">🎨</span>
+          <span>Coloring</span>
+        </button>
+        <button id="btn-go-quiz" class="menu-card">
+          <span class="menu-card-icon" aria-hidden="true">🧠</span>
+          <span>Quiz</span>
+        </button>
+        <button id="btn-go-settings" class="menu-card">
+          <span class="menu-card-icon" aria-hidden="true">⚙️</span>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="home-progress">
+        <div class="progress-label">Your Progress: <span id="home-progress-pct">0%</span></div>
+        <div class="progress-bar"><div id="home-progress-fill" class="progress-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- ======================= ANIMAL SELECT SCREEN ======================= -->
+    <section id="screen-animals" class="screen hidden" aria-labelledby="animals-title">
+      <h2 id="animals-title" class="screen-title">Choose an Animal</h2>
+      <p class="screen-subtitle">Tap the sound button to hear it, then draw or color!</p>
+      <div id="animal-grid" class="animal-grid" role="list"></div>
+      <button class="btn-back-home" data-back>⬅ Back to Home</button>
+    </section>
+
+    <!-- ======================= DRAW SCREEN ======================= -->
+    <section id="screen-draw" class="screen hidden" aria-labelledby="draw-title">
+      <div class="canvas-header">
+        <h2 id="draw-title" class="screen-title">Trace <span id="draw-animal-name">Animal</span> <span id="draw-animal-emoji"></span></h2>
+        <p id="draw-step-instruction" class="step-instruction">Draw the head</p>
+        <div class="step-dots" id="draw-step-dots" aria-hidden="true"></div>
+      </div>
+
+      <div id="draw-canvas-wrap" class="canvas-wrap">
+        <canvas id="guide-canvas" aria-hidden="true"></canvas>
+        <canvas id="ink-canvas" role="img" aria-label="Drawing canvas, trace the dashed guide"></canvas>
+        <div id="draw-encourage" class="encourage-badge hidden"></div>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="Drawing tools">
+        <div class="color-row" id="draw-color-row"></div>
+        <div class="tool-row">
+          <label class="brush-size-label">
+            Size
+            <input id="draw-brush-size" type="range" min="4" max="30" value="10" aria-label="Brush size" />
+          </label>
+          <button id="draw-eraser" class="tool-btn" aria-pressed="false">🧹 Eraser</button>
+          <button id="draw-undo" class="tool-btn">↩️ Undo</button>
+          <button id="draw-clear" class="tool-btn">🗑️ Clear</button>
+          <button id="draw-save" class="tool-btn">💾 Save</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="draw-next" class="btn-primary">Next Step ➡️</button>
+      </div>
+      <button class="btn-back-home" data-back>⬅ Back to Home</button>
+    </section>
+
+    <!-- ======================= COLOR SCREEN ======================= -->
+    <section id="screen-color" class="screen hidden" aria-labelledby="color-title">
+      <div class="canvas-header">
+        <h2 id="color-title" class="screen-title">Color the <span id="color-animal-name">Animal</span> <span id="color-animal-emoji"></span></h2>
+        <p class="step-instruction">Tap inside a shape to fill it with color!</p>
+      </div>
+
+      <div id="color-canvas-wrap" class="canvas-wrap">
+        <canvas id="fill-canvas" aria-hidden="true"></canvas>
+        <canvas id="outline-canvas" role="img" aria-label="Coloring canvas"></canvas>
+        <div id="color-encourage" class="encourage-badge hidden"></div>
+      </div>
+
+      <div class="toolbar" role="toolbar" aria-label="Coloring tools">
+        <div class="color-row" id="color-color-row"></div>
+        <div class="tool-row">
+          <button id="color-mode-fill" class="tool-btn active" aria-pressed="true">🪣 Fill</button>
+          <button id="color-mode-brush" class="tool-btn" aria-pressed="false">🖌️ Brush</button>
+          <button id="color-mode-erase" class="tool-btn" aria-pressed="false">🧹 Eraser</button>
+          <button id="color-undo" class="tool-btn">↩️ Undo</button>
+          <button id="color-clear" class="tool-btn">🗑️ Reset</button>
+          <button id="color-save" class="tool-btn">💾 Save</button>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="color-finish" class="btn-primary">I'm Done! 🎉</button>
+      </div>
+      <button class="btn-back-home" data-back>⬅ Back to Home</button>
+    </section>
+
+    <!-- ======================= QUIZ SCREEN ======================= -->
+    <section id="screen-quiz" class="screen hidden" aria-labelledby="quiz-title">
+      <h2 id="quiz-title" class="screen-title">Animal Quiz 🧠</h2>
+      <div id="quiz-host" class="quiz-host"></div>
+      <div id="quiz-result" class="quiz-result hidden"></div>
+      <button class="btn-back-home" data-back>⬅ Back to Home</button>
+    </section>
+
+    <!-- ======================= SETTINGS SCREEN ======================= -->
+    <section id="screen-settings" class="screen hidden" aria-labelledby="settings-title">
+      <h2 id="settings-title" class="screen-title">Settings ⚙️</h2>
+
+      <div class="settings-list">
+        <div class="settings-row">
+          <span>Sound Effects &amp; Voice</span>
+          <button id="settings-sound" class="toggle-switch" aria-pressed="true">ON</button>
+        </div>
+        <div class="settings-row">
+          <span>Background Music</span>
+          <button id="settings-music" class="toggle-switch" aria-pressed="true">ON</button>
+        </div>
+        <div class="settings-row">
+          <span>Reduce Motion</span>
+          <button id="settings-motion" class="toggle-switch" aria-pressed="false">OFF</button>
+        </div>
+      </div>
+
+      <div class="settings-stats" id="settings-stats"></div>
+
+      <button id="settings-reset" class="btn-danger">Reset All Progress</button>
+      <button class="btn-back-home" data-back>⬅ Back to Home</button>
+    </section>
+
+    <!-- ======================= ACHIEVEMENTS / REWARDS (overlay panel) ======================= -->
+    <section id="screen-rewards" class="screen hidden" aria-labelledby="rewards-title">
+      <h2 id="rewards-title" class="screen-title">Your Achievements 🏆</h2>
+      <div id="rewards-grid" class="rewards-grid"></div>
+      <button class="btn-back-home" data-back>⬅ Back to Home</button>
+    </section>
+
+  </main>
+
+  <!-- Bottom navigation -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-btn" data-nav="home" aria-label="Home">🏠<span>Home</span></button>
+    <button class="nav-btn" data-nav="animals" aria-label="Animals">🐾<span>Animals</span></button>
+    <button class="nav-btn" data-nav="draw" aria-label="Draw">✏️<span>Draw</span></button>
+    <button class="nav-btn" data-nav="color" aria-label="Color">🎨<span>Color</span></button>
+    <button class="nav-btn" data-nav="quiz" aria-label="Quiz">🧠<span>Quiz</span></button>
+    <button class="nav-btn" data-nav="rewards" aria-label="Achievements">🏆<span>Awards</span></button>
+  </nav>
+
+  <!-- Floating back-to-home button -->
+  <button id="btn-float-home" class="btn-float-home hidden" aria-label="Back to home">🏠</button>
+</div>
+
+<!-- Confetti overlay canvas -->
+<canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+<script src="js/storage.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/animals.js"></script>
+<script src="js/drawing.js"></script>
+<script src="js/coloring.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
